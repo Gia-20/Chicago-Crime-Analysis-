@@ -172,4 +172,4 @@ ORDER BY arrest_rate_pct DESC;
 
 ## Author
 
-Geetanjali Angati.
+Geetanjali Angati
