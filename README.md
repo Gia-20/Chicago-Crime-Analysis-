@@ -2,6 +2,8 @@
 
 An end-to-end analysis of **646,771 reported crimes in Chicago (2024 to 2026)**. The data is stored and queried in **MySQL**, then pulled into **Python (pandas + matplotlib)** to build the visualizations below.
 
+**Interactive dashboard:** [Chicago Crime Rates by Community Area on Tableau Public](https://public.tableau.com/app/profile/geetanjali.angati/viz/ChicagoCrimeRatesbyCommunityArea/ChicagoCrimeRates). It has a map of all 77 community areas colored by crime rate and a ranked bar chart, and you can hover over any area to see its numbers.
+
 The analysis answers six questions:
 
 1. Which types of crime are most common?
@@ -63,7 +65,7 @@ Raw counts favor big neighborhoods, so I joined the crime data with population e
 
 ![Crime rate by community area](crime_rate_by_area.png)
 
-The full table for all 77 areas is in `crime_rate_by_community_area.csv`.
+The full table for all 77 areas is in `crime_rate_by_community_area.csv`. You can also explore it as a map in the [Tableau dashboard](https://public.tableau.com/app/profile/geetanjali.angati/viz/ChicagoCrimeRatesbyCommunityArea/ChicagoCrimeRates).
 
 ---
 
@@ -83,6 +85,7 @@ The full table for all 77 areas is in `crime_rate_by_community_area.csv`.
 
 - **Source:** [City of Chicago Data Portal, "Crimes - 2001 to Present"](https://data.cityofchicago.org)
 - **Extracted:** September 8, 2026, filtered to 2024 onward
+- **Community area boundaries:** [City of Chicago Data Portal, "Boundaries - Community Areas"](https://data.cityofchicago.org/d/igwz-8jzy), used for the Tableau map. The crime rate results were joined onto the boundaries by community area name.
 - **Population:** [City of Chicago Data Portal, "ACS 5 Year Data by Community Area"](https://data.cityofchicago.org/d/t68z-cikk), total population for each of the 77 community areas (ACS released 2023)
 - **Size:** 646,771 rows, 22 columns (case number, date, block, IUCR code, primary type, description, location description, arrest flag, domestic flag, beat, district, ward, community area, FBI code, coordinates, and more)
 
@@ -121,6 +124,7 @@ ORDER BY arrest_rate_pct DESC;
 
 - MySQL 9.7 and MySQL Workbench
 - Python 3.13 with pandas, matplotlib, and mysql-connector-python
+- Tableau Public (dashboard)
 - Git and GitHub
 
 ---
@@ -141,6 +145,7 @@ ORDER BY arrest_rate_pct DESC;
 | `crime_rate_by_community_area.csv` | Crime rate results for all 77 community areas |
 | `crime_rate_by_area.png` | Highest and lowest crime rates by community area |
 | `ACS_5_Year_Data_by_Community_Area_20261219.csv` | Population source data from the City of Chicago |
+| `chicago_crime_rates_map.geojson` | Community area boundaries with the crime rate results added, used for the Tableau map |
 
 ---
 
