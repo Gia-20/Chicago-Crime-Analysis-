@@ -13,20 +13,20 @@ connection = mysql.connector.connect(
 # Crimes per 1,000 residents per year for each of Chicago's 77 community areas.
 # Uses 2024 and 2025 only (two full years), so the count is divided by 2.
 query = """
-SELECT
+select
     ca.area_number,
     ca.area_name,
     p.population,
-    COUNT(c.id) AS crimes_2024_2025,
-    ROUND(COUNT(c.id) / 2 / p.population * 1000, 1) AS crimes_per_1000_per_year
-FROM community_areas ca
-JOIN area_population p
-    ON p.area_name = ca.area_name
-LEFT JOIN crimes c
-    ON c.community_area = ca.area_number
-    AND c.year IN (2024, 2025)
-GROUP BY ca.area_number, ca.area_name, p.population
-ORDER BY crimes_per_1000_per_year DESC;
+    count(c.id) as crimes_2024_2025,
+    round(count(c.id) / 2 / p.population * 1000, 1) as crimes_per_1000_per_year
+from community_areas ca
+join area_population p
+    on p.area_name = ca.area_name
+left join crimes c
+    on c.community_area = ca.area_number
+    and c.year in (2024, 2025)
+group by ca.area_number, ca.area_name, p.population
+order by crimes_per_1000_per_year desc;
 """
 
 df = pd.read_sql(query, connection)

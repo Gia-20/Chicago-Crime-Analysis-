@@ -2,17 +2,17 @@
 -- Builds two small reference tables, then calculates reported crimes
 -- per 1,000 residents per year for each of Chicago's 77 community areas.
 
-USE chicago_crime;
+use chicago_crime;
 
 -- 1. Lookup table: official community area numbers and names
-CREATE TABLE IF NOT EXISTS community_areas (
-    area_number INT PRIMARY KEY,
-    area_name VARCHAR(50)
+create table if not exists community_areas (
+    area_number int primary key,
+    area_name varchar(50)
 );
 
-TRUNCATE TABLE community_areas;
+truncate table community_areas;
 
-INSERT INTO community_areas VALUES
+insert into community_areas values
 (1,'ROGERS PARK'),
 (2,'WEST RIDGE'),
 (3,'UPTOWN'),
@@ -93,14 +93,14 @@ INSERT INTO community_areas VALUES
 
 -- 2. Population by community area
 -- Source: City of Chicago Data Portal, "ACS 5 Year Data by Community Area" (t68z-cikk)
-CREATE TABLE IF NOT EXISTS area_population (
-    area_name VARCHAR(50),
-    population INT
+create table if not exists area_population (
+    area_name varchar(50),
+    population int
 );
 
-TRUNCATE TABLE area_population;
+truncate table area_population;
 
-INSERT INTO area_population (area_name, population) VALUES
+insert into area_population (area_name, population) values
 ('ALBANY PARK',47830),
 ('ARCHER HEIGHTS',13875),
 ('ARMOUR SQUARE',13149),
@@ -180,23 +180,23 @@ INSERT INTO area_population (area_name, population) VALUES
 ('WOODLAWN',24437);
 
 -- Check: should return 77 and 2647621
-SELECT COUNT(*), SUM(population) FROM area_population;
+select count(*), sum(population) from area_population;
 
 -- 3. Crimes per 1,000 residents per year
 -- Uses 2024 and 2025 only (two full years), so the count is divided by 2.
 -- The year filter sits in the LEFT JOIN's ON clause so areas with no
 -- crimes would still appear (a WHERE clause would drop them).
-SELECT
+select
     ca.area_number,
     ca.area_name,
     p.population,
-    COUNT(c.id) AS crimes_2024_2025,
-    ROUND(COUNT(c.id) / 2 / p.population * 1000, 1) AS crimes_per_1000_per_year
-FROM community_areas ca
-JOIN area_population p
-    ON p.area_name = ca.area_name
-LEFT JOIN crimes c
-    ON c.community_area = ca.area_number
-    AND c.year IN (2024, 2025)
-GROUP BY ca.area_number, ca.area_name, p.population
-ORDER BY crimes_per_1000_per_year DESC;
+    count(c.id) as crimes_2024_2025,
+    round(count(c.id) / 2 / p.population * 1000, 1) as crimes_per_1000_per_year
+from community_areas ca
+join area_population p
+    on p.area_name = ca.area_name
+left join crimes c
+    on c.community_area = ca.area_number
+    and c.year in (2024, 2025)
+group by ca.area_number, ca.area_name, p.population
+order by crimes_per_1000_per_year desc;
